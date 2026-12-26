@@ -3,7 +3,8 @@ import { Routes, Route } from "react-router-dom";
 import PublicLayout from "./layouts/PublicLayout.jsx";
 
 import Home from "./pages/Home.jsx";
-import Product from "./pages/Product.jsx";
+import About from "./pages/About.jsx";
+import Pricing from "./pages/Pricing.jsx";
 
 
 
@@ -14,7 +15,8 @@ export default function App() {
     <Routes>
       <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
-        <Route path="/product" element={<Product />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/pricing" element={<Pricing />} />
       </Route>
 
 

@@ -32,6 +32,25 @@
   background: white;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 2px;
+    /* background: inherit; */
+  }
+
+  ::-webkit-scrollbar-track {
+    background: inherit;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-navy);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primary);
+  }
 }
 
 html {
