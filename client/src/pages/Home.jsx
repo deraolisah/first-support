@@ -7,6 +7,7 @@ import {
   Play,
   Pause,
   Plus,
+  Dot,
   ChevronDown,
   ChevronRight
 } from "lucide-react";
@@ -17,7 +18,7 @@ const SAMPLE_CALLS = {
   plumbing: {
     label: "Plumbing",
     jobTitle: "Water heater leaking",
-    caller: "Avery · +1 (503) 555-****",
+    caller: "Avery: + (1) 527-315-****",
     address: "18 Maple Lane",
     note: "Today after 3 PM requested",
     action: "Lee to call Avery back",
@@ -31,7 +32,7 @@ const SAMPLE_CALLS = {
   hvac: {
     label: "HVAC",
     jobTitle: "AC blowing warm air",
-    caller: "Jordan · +1 (503) 555-****",
+    caller: "Jordan: +(1) 503-939-****",
     address: "42 Cedar Court",
     note: "Home now — prefers morning",
     action: "Dispatch requested for tomorrow AM",
@@ -45,7 +46,7 @@ const SAMPLE_CALLS = {
   garage: {
     label: "Garage doors",
     jobTitle: "Garage door won’t close",
-    caller: "Morgan · +1 (503) 555-****",
+    caller: "Morgan: +(1) 483-112-****",
     address: "7 Birch Street",
     note: "Door stuck halfway open",
     action: "After-hours callback scheduled",
@@ -270,7 +271,7 @@ const Home = () => {
                 className="mt-4 flex w-full items-center justify-between text-xs text-navy transition hover:text-slate-500"
               >
                 <span className="flex items-center gap-2">
-                  <Plus size={12} strokeWidth={2} className={`fill-navy transition-all duration-100 ${showTranscript ? "rotate-90" : ""}`} />
+                  <Dot size={12} strokeWidth={8} className={`fill-navy transition-all duration-100 ${showTranscript ? "rotate-90" : ""}`} />
                   Transcript
                 </span>
                 <ChevronRight size={14} className={`transition-transform ${showTranscript ? "rotate-90" : ""}`} />
@@ -289,7 +290,7 @@ const Home = () => {
                 className="mt-4 flex w-full items-center justify-between text-xs text-navy transition hover:text-slate-500"
               >
                 <span className="flex items-center gap-2">
-                  <Plus size={12} strokeWidth={2} className={`fill-navy transition-all duration-100 ${showNextStep ? "rotate-90" : ""}`} />
+                  <Dot size={12} strokeWidth={8} className={`fill-navy transition-all duration-100 ${showNextStep ? "rotate-90" : ""}`} />
                   What happens next?
                 </span>
                 <ChevronRight size={14} className={`transition-transform ${showNextStep ? "rotate-90" : ""}`} />
