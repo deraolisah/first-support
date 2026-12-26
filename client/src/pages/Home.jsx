@@ -230,7 +230,7 @@ const Home = () => {
           </div>
 
           {/* Call card */}
-          <div className="relative z-10 w-full min-w-[80%] max-w-md rounded-2xl bg-navy p-6 shadow-xl ring-1 ring-slate-200/70" aria-label="Sample AI receptionist call">
+          <div className="relative z-10 w-full min-w-[80%] max-w-md rounded-3xl bg-navy p-6 pb-6.25 shadow-xl ring-1 ring-slate-200/70" aria-label="Sample AI receptionist call">
             {/* Card header */}
             <div className="flex items-center justify-between font-alt">
               <div className="flex items-center justify-between text-[10.5px] tracking-widest text-cream">
@@ -256,7 +256,7 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col w-full rounded-xl p-2.5 border border-cream bg-slate-200">
+            <div className="mt-4 flex flex-col w-full rounded-xl p-2.5 pr-3 border border-cream bg-slate-200">
               {/* Audio player */}
               <CallAudioPlayer
                 key={activeTrade} // resets player state when tab changes
