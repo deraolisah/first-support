@@ -171,10 +171,10 @@ const Home = () => {
   return (
     <main className="">
       {/* ---------- Hero ---------- */}
-      <section className="grid min-h-[570px] grid-cols-[1.1fr_0.9fr] items-center gap-10 py-8 md:py-20 max-md:grid-cols-1 max-md:gap-8">
+      <section className="grid min-h-[570px] grid-cols-1 md:grid-cols-[1.1fr_0.9fr] items-center gap-8 md:gap-10 py-12 md:py-20">
         {/* Left column */}
         <div>
-          <h1 className="mb-6 text-center md:text-left text-4xl md:text-5xl leading-tight tracking-tight text-navy lg:text-6xl">
+          <h1 className="mb-4 md:mb-6 text-center md:text-left text-4xl md:text-5xl leading-tight tracking-tight text-navy lg:text-6xl">
             Every call deserves a
             <br />
             <span className="text-gold">first response.</span>
