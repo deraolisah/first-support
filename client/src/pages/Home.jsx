@@ -17,7 +17,7 @@ import {
 const SAMPLE_CALLS = {
   plumbing: {
     label: "Plumbing",
-    jobTitle: "Water heater leaking",
+    jobTitle: "Water heater is leaking",
     caller: "Avery: + (1) 527-315-****",
     address: "18 Maple Lane",
     note: "Today after 3 PM requested",
@@ -31,7 +31,7 @@ const SAMPLE_CALLS = {
   },
   hvac: {
     label: "HVAC",
-    jobTitle: "AC blowing warm air",
+    jobTitle: "AC is blowing warm air",
     caller: "Jordan: +(1) 503-939-****",
     address: "42 Cedar Court",
     note: "Home now — prefers morning",
@@ -207,30 +207,29 @@ const Home = () => {
           <div className="absolute h-80 w-80 rounded-full border border-orbit" />
           <div className="absolute h-[440px] w-[440px] rounded-full border border-orbit" />
 
-          {/* Industry tabs */}
-          <div className="relative z-10 mb-4 inline-flex rounded-full bg-slate-100 border border-navy/10 p-1">
-            {Object.entries(SAMPLE_CALLS).map(([key, item]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => {
-                  setActiveTrade(key);
-                  setShowTranscript(false);
-                  setShowNextStep(false);
-                }}
-                className={`rounded-full px-4 py-2 text-xs transition font-alt ${
-                  activeTrade === key
-                    ? "bg-navy text-white shadow font-bold"
-                    : "text-slate-600 hover:text-slate-900 font-medium"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
-          </div>
-
           {/* Call card */}
           <div className="relative z-10 w-full min-w-[80%] max-w-md rounded-3xl bg-navy p-6 pb-6.25 shadow-xl ring-1 ring-slate-200/70" aria-label="Sample AI receptionist call">
+            {/* Industry tabs */}
+            <div className="relative z-10 mb-4 inline-flex rounded-full bg-slate-100 p-1">
+              {Object.entries(SAMPLE_CALLS).map(([key, item]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => {
+                    setActiveTrade(key);
+                    setShowTranscript(false);
+                    setShowNextStep(false);
+                  }}
+                  className={`rounded-full px-4 py-2 text-xs transition font-alt ${
+                    activeTrade === key
+                      ? "bg-navy text-white shadow font-bold"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-navy/10 font-medium"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
             {/* Card header */}
             <div className="flex items-center justify-between font-alt">
               <div className="flex items-center justify-between text-[10.5px] tracking-widest text-cream">
