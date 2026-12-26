@@ -247,8 +247,8 @@ const Home = () => {
               <h3 className="font-alt text-xl font-bold text-white">
                 {call.jobTitle}
               </h3>
-              <p className="mt-2 text-sm text-slate-100 no-underline">{call.caller}</p>
-              <p className="mt-0.5 text-sm text-slate-100 no-underline">{call.address}</p>
+              <p className="mt-2 text-sm text-slate-100 no-underline@">{call.caller}</p>
+              <p className="mt-0.5 text-sm text-slate-100 no-underline!">{call.address}</p>
 
               <div className="mt-4 space-y-1">
                 <p className="text-sm font-semibold text-gray-500">{call.note}</p>
@@ -297,14 +297,14 @@ const Home = () => {
               </button>
 
               {showNextStep && (
-                <p className="mt-2 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-500">
+                <p className="mt-2.5 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-600">
                   {call.nextStep}
                 </p>
               )}
             </div>
           </div>
 
-          <p className="mt-3 text-center text-[11px] text-slate-400">
+          <p className="relative z-10 mt-3 text-center text-[11px] text-slate-400">
             Real sample from an AI-answered call · no setup required
           </p>
         </div>
