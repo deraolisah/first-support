@@ -1,32 +1,15 @@
-import React, { useEffect} from 'react';
-import './App.css';
-// import axios from "axios";
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route } from "react-router-dom";
+
+import PublicLayout from "./layouts/PublicLayout.jsx";
+
 import Home from "./pages/Home.jsx";
-import CreateBook from "./pages/CreateBook.jsx";
-import ShowBook from "./pages/ShowBook";
-import EditBook from "./pages/EditBook";
-import Deletebook from "./pages/DeleteBook";
 
-function App() {
-  
-  // useEffect(() => {
-  //   axios.get('http://localhost:5555/').then(
-  //     response => console.log(response)
-  //   )
-  // }, []);
-
+export default function App() {
   return (
-    <div className='app'>
-      <Routes>
-        <Route path='/' element={<Home />} />
-        <Route path='/books/create' element={<CreateBook />} />
-        <Route path='/books/details/:id' element={<ShowBook />} />
-        <Route path='/books/edit/:id' element={<EditBook />} />
-        <Route path='/books/delete/:id' element={<Deletebook />} />
-      </Routes>
-    </div>
-  )
+    <Routes>
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<Home />} />
+      </Route>
+    </Routes>
+  );
 }
-
-export default App;

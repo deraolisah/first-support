@@ -1,15 +1,26 @@
 {
-  "name": "first-support",
+  "name": "first-ring-support",
+  "private": true,
   "version": "1.0.0",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "description": "",
   "type": "module",
-  "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "concurrently \"cd client && npm run dev\" \"cd server && npm run server\"",
     "dev": "cd client && npm run dev",
     "server": "cd server && npm run server"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "dependencies": {
+    "react-dom": "^19.3.1"
+  }
 }
