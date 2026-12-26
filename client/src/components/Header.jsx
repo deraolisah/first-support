@@ -38,7 +38,7 @@ const Header = () => {
                 </Link>
             </div>
 
-            <button onClick={() => { console.log("Menu was clicked"); setMenuOpen(prev => !prev); }} className="hidden border-0 bg-transparent text-navy max-md:block" aria-label="Open menu">
+            <button onClick={() => { console.log("Menu was clicked"); setMenuOpen(prev => !prev); }} className="hidden border-0 bg-transparent text-navy max-md:block cursor-pointer" aria-label="Open menu">
                 {menuOpen ? <X /> : <Menu /> }
             </button>
 
@@ -46,10 +46,10 @@ const Header = () => {
 
         {menuOpen && (
             <div className="w-full h-full flex flex-col gap-4 text-lg fixed z-100 top-20 left-0 bg-white overflow-y-auto container py-4">
-                <Link to="/product">Product</Link>
-                <a href="/#how-it-works">How it works</a>
-                <Link to="/#services">Services</Link>
-                <Link to="/pricing">Pricing</Link>
+                <Link onClick={() => {setMenuOpen(false)}} to="/product">Product</Link>
+                <a onClick={() => {setMenuOpen(false)}} href="/#how-it-works">How it works</a>
+                <Link onClick={() => {setMenuOpen(false)}} to="/#services">Services</Link>
+                <Link onClick={() => {setMenuOpen(false)}} to="/pricing">Pricing</Link>
             </div>
         )}
     </>
