@@ -1,37 +1,58 @@
-import React from 'react';
-import { ArrowUpRight, Menu } from "lucide-react";
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { Link } from 'react-router-dom';
 
 const Header = () => {
+    const [menuOpen, setMenuOpen] = useState(false);
+
+    useEffect(() => {
+        if (menuOpen) {
+            document.body.style.overflow = "hidden";
+        } else if (!menuOpen) {
+            document.body.style.overflow = "auto";
+        }
+    }, [menuOpen]);
 
   return (
-    <nav className="container flex h-20 items-center justify-between border-b border-line">
-        <Link to="/" aria-label="First Ring Support home" className="flex items-center gap-2 font-semibold text-navy">
-            <img src="/first-ring-logo.webp" alt="" className="h-10 w-10 rounded-lg" />
-            <span className="font-display text-base font-bold tracking-tight">
-                First Ring Support
-            </span>
-        </Link>
-
-        <div className="flex items-center gap-4 max-md:hidden text-sm text-ink">
-            <Link to="/product">Product</Link>
-            <a href="/#how-it-works">How it works</a>
-            <Link to="/#services">Services</Link>
-            <Link to="/#pricing">Pricing</Link>
-        </div>
-
-        <div className="md:flex items-center gap-5 hidden">
-            <Link to="/login" className="text-sm text-ink font-medium">Log in</Link>
-            <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-yellow px-4 py-3 text-sm font-bold">
-                Get started 
-                <ArrowUpRight size={16} />
+    <>
+        <nav className="container flex h-20 items-center justify-between border-b border-line">
+            <Link to="/" aria-label="First Ring Support home" className="flex items-center gap-2 font-semibold text-navy">
+                <img src="/first-ring-logo.webp" alt="" className="h-10 w-10 rounded-lg" />
+                <span className="font-display text-base font-bold tracking-tight">
+                    First Ring Support
+                </span>
             </Link>
-        </div>
 
-        <button onClick={() => { console.log("Menu was clicked"); }} className="hidden border-0 bg-transparent text-navy max-md:block" aria-label="Open menu">
-            <Menu />
-        </button>
-    </nav>
+            <div className="flex items-center gap-4 max-md:hidden text-sm text-ink">
+                <Link to="/product">Product</Link>
+                <a href="/#how-it-works">How it works</a>
+                <Link to="/#services">Services</Link>
+                <Link to="/pricing">Pricing</Link>
+            </div>
+
+            <div className="md:flex items-center gap-5 hidden">
+                <Link to="/login" className="text-sm text-ink font-medium">Log in</Link>
+                <Link to="/register" className="inline-flex items-center gap-2 rounded-lg bg-yellow px-4 py-3 text-sm font-bold">
+                    Get started 
+                    <ArrowUpRight size={16} />
+                </Link>
+            </div>
+
+            <button onClick={() => { console.log("Menu was clicked"); setMenuOpen(prev => !prev); }} className="hidden border-0 bg-transparent text-navy max-md:block" aria-label="Open menu">
+                {menuOpen ? <X /> : <Menu /> }
+            </button>
+
+        </nav>
+
+        {menuOpen && (
+            <div className="w-full h-full flex flex-col gap-4 text-lg fixed z-100 top-20 left-0 bg-white overflow-y-auto container py-4">
+                <Link to="/product">Product</Link>
+                <a href="/#how-it-works">How it works</a>
+                <Link to="/#services">Services</Link>
+                <Link to="/pricing">Pricing</Link>
+            </div>
+        )}
+    </>
   )
 }
 
