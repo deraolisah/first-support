@@ -17,7 +17,7 @@ const SAMPLE_CALLS = {
   plumbing: {
     label: "Plumbing",
     jobTitle: "Water heater leaking",
-    caller: "Avery · (503) 555-0133",
+    caller: "Avery · +1 (503) 555-****",
     address: "18 Maple Lane",
     note: "Today after 3 PM requested",
     action: "Lee to call Avery back",
@@ -31,7 +31,7 @@ const SAMPLE_CALLS = {
   hvac: {
     label: "HVAC",
     jobTitle: "AC blowing warm air",
-    caller: "Jordan · (503) 555-0177",
+    caller: "Jordan · +1 (503) 555-****",
     address: "42 Cedar Court",
     note: "Home now — prefers morning",
     action: "Dispatch requested for tomorrow AM",
@@ -45,7 +45,7 @@ const SAMPLE_CALLS = {
   garage: {
     label: "Garage doors",
     jobTitle: "Garage door won’t close",
-    caller: "Morgan · (503) 555-0198",
+    caller: "Morgan · +1 (503) 555-****",
     address: "7 Birch Street",
     note: "Door stuck halfway open",
     action: "After-hours callback scheduled",
@@ -246,8 +246,8 @@ const Home = () => {
               <h3 className="font-alt text-xl font-bold text-white">
                 {call.jobTitle}
               </h3>
-              <p className="mt-2 text-sm text-slate-100">{call.caller}</p>
-              <p className="text-sm text-slate-100">{call.address}</p>
+              <p className="mt-2 text-sm text-slate-100 no-underline">{call.caller}</p>
+              <p className="mt-0.5 text-sm text-slate-100 no-underline">{call.address}</p>
 
               <div className="mt-4 space-y-1">
                 <p className="text-sm font-semibold text-gray-500">{call.note}</p>
