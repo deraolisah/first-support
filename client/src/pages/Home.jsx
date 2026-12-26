@@ -7,6 +7,7 @@ import {
   Play,
   Pause,
   ChevronDown,
+  ChevronRight
 } from "lucide-react";
 
 
@@ -244,8 +245,8 @@ const Home = () => {
               <h3 className="font-display text-xl font-bold text-white">
                 {call.jobTitle}
               </h3>
-              <p className="mt-2 text-sm text-slate-500">{call.caller}</p>
-              <p className="text-sm text-slate-500">{call.address}</p>
+              <p className="mt-2 text-sm text-slate-100">{call.caller}</p>
+              <p className="text-sm text-slate-100">{call.address}</p>
 
               <div className="mt-4 space-y-1">
                 <p className="text-sm font-semibold text-gray-500">{call.note}</p>
@@ -253,7 +254,7 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="my-4 border-t border-slate-200" />
+            <div className="my-4 border-t border-white" />
 
             {/* Audio player */}
             <CallAudioPlayer
@@ -266,20 +267,20 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setShowTranscript((v) => !v)}
-              className="mt-4 flex w-full items-center justify-between text-xs font-semibold text-slate-600 transition hover:text-navy"
+              className="mt-4 flex w-full items-center justify-between text-xs text-slate-300 transition hover:text-white"
             >
               <span className="flex items-center gap-2">
-                <Play size={12} className="text-yellow" />
+                <Play size={12} className={`text-yellow transition-all duration-100 ${showTranscript ? "rotate-90" : ""}`} />
                 Transcript
               </span>
-              <ChevronDown
+              <ChevronRight
                 size={14}
-                className={`transition-transform ${showTranscript ? "rotate-180" : ""}`}
+                className={`transition-transform ${showTranscript ? "rotate-90" : ""}`}
               />
             </button>
 
             {showTranscript && (
-              <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-600">
+              <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
                 {call.transcript}
               </p>
             )}
@@ -288,20 +289,20 @@ const Home = () => {
             <button
               type="button"
               onClick={() => setShowNextStep((v) => !v)}
-              className="mt-2 flex w-full items-center justify-between text-xs font-semibold text-slate-600 transition hover:text-navy"
+              className="mt-4 flex w-full items-center justify-between text-xs text-slate-300 transition hover:text-white"
             >
               <span className="flex items-center gap-2">
-                <Play size={12} className="text-yellow" />
+                <Play size={12} className={`text-yellow transition-all duration-100 ${showNextStep ? "rotate-90" : ""}`} />
                 What happens next?
               </span>
-              <ChevronDown
+              <ChevronRight
                 size={14}
-                className={`transition-transform ${showNextStep ? "rotate-180" : ""}`}
+                className={`transition-transform ${showNextStep ? "rotate-90" : ""}`}
               />
             </button>
 
             {showNextStep && (
-              <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-relaxed text-blue-900">
+              <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-relaxed text-slate-500">
                 {call.nextStep}
               </p>
             )}
