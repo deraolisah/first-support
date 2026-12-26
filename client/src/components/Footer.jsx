@@ -33,7 +33,7 @@ const Footer = () => {
         </div>
 
         <div>
-            {/* <span className="text-xs text-soft">{apiStatus}</span> */}
+            <span className="text-xs text-soft">{apiStatus}</span>
         </div>
     </footer>
   )
