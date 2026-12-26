@@ -6,6 +6,7 @@ import {
   Clock3,
   Play,
   Pause,
+  Plus,
   ChevronDown,
   ChevronRight
 } from "lucide-react";
@@ -121,7 +122,7 @@ function CallAudioPlayer({ src, durationLabel }) {
   };
 
   return (
-    <div className="mt-5">
+    <div className="">
       <audio ref={audioRef} src={src} preload="metadata" />
 
       <div className="flex items-center gap-3">
@@ -129,13 +130,13 @@ function CallAudioPlayer({ src, durationLabel }) {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? "Pause sample call" : "Play sample call"}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-yellow text-navy cursor-pointer"
         >
-          {isPlaying ? <Pause size={16} /> : <Play size={16} className="ml-0.5" />}
+          {isPlaying ? <Pause size={16} /> : <Play size={16} className="ml-0.5 fill-navy" />}
         </button>
 
         <div className="flex-1">
-          <div className="flex items-center justify-between text-xs font-semibold text-yellow">
+          <div className="flex items-center justify-between text-xs font-semibold text-navy">
             <span>Hear the call</span>
             <span className="text-slate-500 tabular-nums">
               {isPlaying || currentTime > 0
@@ -145,7 +146,7 @@ function CallAudioPlayer({ src, durationLabel }) {
           </div>
 
           {/* Progress bar */}
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-navy">
             <div
               className="h-full rounded-full bg-blue-600 transition-[width] duration-150"
               style={{ width: `${progress}%` }}
@@ -172,7 +173,7 @@ const Home = () => {
       <section className="grid min-h-[570px] grid-cols-[1.1fr_0.9fr] items-center gap-10 py-8 md:py-20 max-md:grid-cols-1 max-md:gap-8">
         {/* Left column */}
         <div>
-          <h1 className="mb-6 text-center md:text-left font-display text-4xl md:text-5xl leading-tight tracking-tight text-navy lg:text-6xl">
+          <h1 className="mb-6 text-center md:text-left text-4xl md:text-5xl leading-tight tracking-tight text-navy lg:text-6xl">
             Every call deserves a
             <br />
             <span className="text-gold">first response.</span>
@@ -216,7 +217,7 @@ const Home = () => {
                   setShowTranscript(false);
                   setShowNextStep(false);
                 }}
-                className={`rounded-full px-4 py-2 text-xs transition ${
+                className={`rounded-full px-4 py-2 text-xs transition font-alt ${
                   activeTrade === key
                     ? "bg-navy text-white shadow font-bold"
                     : "text-slate-600 hover:text-slate-900 font-medium"
@@ -230,19 +231,19 @@ const Home = () => {
           {/* Call card */}
           <div className="relative z-10 w-full min-w-[80%] max-w-md rounded-2xl bg-navy p-6 shadow-xl ring-1 ring-slate-200/70" aria-label="Sample AI receptionist call">
             {/* Card header */}
-            <div className="flex items-center justify-between">
-              <div className="flex items-center justify-between text-xs tracking-widest text-cream">
-                <span className="mr-2 inline-block h-2 w-2 rounded-full bg-yellow" />
+            <div className="flex items-center justify-between font-alt">
+              <div className="flex items-center justify-between text-[10.5px] tracking-widest text-cream">
+                <span className="mr-2 mb-px inline-block h-2 w-2 rounded-full bg-yellow" />
                 AI-POWERED RECEPTIONIST
               </div>
-              <div className="flex items-center gap-2 text-white text-xs">
+              <div className="flex items-center gap-2 text-cream text-[11px]">
                 24 / 7
               </div>
             </div>
 
             {/* Job details */}
             <div className="mt-4">
-              <h3 className="font-display text-xl font-bold text-white">
+              <h3 className="font-alt text-xl font-bold text-white">
                 {call.jobTitle}
               </h3>
               <p className="mt-2 text-sm text-slate-100">{call.caller}</p>
@@ -254,58 +255,52 @@ const Home = () => {
               </div>
             </div>
 
-            <div className="my-4 border-t border-white" />
-
-            {/* Audio player */}
-            <CallAudioPlayer
-              key={activeTrade} // resets player state when tab changes
-              src={call.audio}
-              durationLabel={call.duration}
-            />
-
-            {/* Transcript toggle */}
-            <button
-              type="button"
-              onClick={() => setShowTranscript((v) => !v)}
-              className="mt-4 flex w-full items-center justify-between text-xs text-slate-300 transition hover:text-white"
-            >
-              <span className="flex items-center gap-2">
-                <Play size={12} className={`text-yellow transition-all duration-100 ${showTranscript ? "rotate-90" : ""}`} />
-                Transcript
-              </span>
-              <ChevronRight
-                size={14}
-                className={`transition-transform ${showTranscript ? "rotate-90" : ""}`}
+            <div className="mt-4 flex flex-col w-full rounded-xl p-2.5 border border-cream bg-slate-200">
+              {/* Audio player */}
+              <CallAudioPlayer
+                key={activeTrade} // resets player state when tab changes
+                src={call.audio}
+                durationLabel={call.duration}
               />
-            </button>
 
-            {showTranscript && (
-              <p className="mt-2 rounded-lg bg-slate-50 p-3 text-xs leading-relaxed text-slate-500">
-                {call.transcript}
-              </p>
-            )}
+              {/* Transcript toggle */}
+              <button
+                type="button"
+                onClick={() => setShowTranscript((v) => !v)}
+                className="mt-4 flex w-full items-center justify-between text-xs text-navy transition hover:text-slate-500"
+              >
+                <span className="flex items-center gap-2">
+                  <Plus size={12} strokeWidth={2} className={`fill-navy transition-all duration-100 ${showTranscript ? "rotate-90" : ""}`} />
+                  Transcript
+                </span>
+                <ChevronRight size={14} className={`transition-transform ${showTranscript ? "rotate-90" : ""}`} />
+              </button>
 
-            {/* What happens next toggle */}
-            <button
-              type="button"
-              onClick={() => setShowNextStep((v) => !v)}
-              className="mt-4 flex w-full items-center justify-between text-xs text-slate-300 transition hover:text-white"
-            >
-              <span className="flex items-center gap-2">
-                <Play size={12} className={`text-yellow transition-all duration-100 ${showNextStep ? "rotate-90" : ""}`} />
-                What happens next?
-              </span>
-              <ChevronRight
-                size={14}
-                className={`transition-transform ${showNextStep ? "rotate-90" : ""}`}
-              />
-            </button>
+              {showTranscript && (
+                <p className="mt-2 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-500">
+                  {call.transcript}
+                </p>
+              )}
 
-            {showNextStep && (
-              <p className="mt-2 rounded-lg bg-blue-50 p-3 text-xs leading-relaxed text-slate-500">
-                {call.nextStep}
-              </p>
-            )}
+              {/* What happens next toggle */}
+              <button
+                type="button"
+                onClick={() => setShowNextStep((v) => !v)}
+                className="mt-4 flex w-full items-center justify-between text-xs text-navy transition hover:text-slate-500"
+              >
+                <span className="flex items-center gap-2">
+                  <Plus size={12} strokeWidth={2} className={`fill-navy transition-all duration-100 ${showNextStep ? "rotate-90" : ""}`} />
+                  What happens next?
+                </span>
+                <ChevronRight size={14} className={`transition-transform ${showNextStep ? "rotate-90" : ""}`} />
+              </button>
+
+              {showNextStep && (
+                <p className="mt-2 rounded-lg bg-white p-3 text-xs leading-relaxed text-slate-500">
+                  {call.nextStep}
+                </p>
+              )}
+            </div>
           </div>
 
           <p className="mt-3 text-center text-[11px] text-slate-400">
@@ -316,7 +311,7 @@ const Home = () => {
 
 
       {/* ---------- Trust strip ---------- */}
-      <section id="product" className="flex items-center justify-center gap-6 bg-strip py-6 text-xs font-bold tracking-widest text-strip-text max-md:flex-wrap max-md:gap-3 max-md:text-[11px]">
+      <section id="product" className="flex items-center justify-center gap-6 bg-strip py-6 text-xs font-bold font-alt tracking-widest text-strip-text max-md:flex-wrap max-md:gap-3 max-md:text-[11px]">
         <span>ONE RECEPTIONIST</span>
         <i className="h-1 w-1 rounded-full bg-yellow" />
         <span>MORE CALLS ANSWERED</span>
@@ -327,7 +322,7 @@ const Home = () => {
       {/* ---------- Intro ---------- */}
       <section id="how-it-works" className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end md:p-8 pt-16">
         <div>
-          <span className="text-[11px] font-extrabold tracking-widest text-kicker">HOW IT WORKS</span>
+          <span className="text-[11px] font-extrabold font-alt tracking-widest text-kicker">HOW IT WORKS</span>
           <h2 className="mt-4 font-display text-4xl font-extrabold leading-tight tracking-tight">
             From first ring
             to next step.

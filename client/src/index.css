@@ -7,6 +7,7 @@
   --color-navy: #102541;
   --color-yellow: #ffc52f;
   --color-muted: #687587;
+
   --color-line: #e8edf2;
   --color-ink: #445166;
   --color-kicker: #6c7787;
@@ -20,15 +21,15 @@
   --color-card-soft: #c4cfdd;
   --color-card-top: #dce4ed;
 
-  /* Fonts -> font-sans / font-display */
-  --font-sans: "DM Sans", sans-serif;
-  --font-display: "Manrope", sans-serif;
+  /* Fonts -> font-body / font-alt */
+  --font-body: "Manrope", sans-serif;
+  --font-alt: "DM Sans", sans-serif;
 }
 
 :root {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   color: var(--color-navy);
-  background: #fff;
+  background: white;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
