@@ -202,7 +202,7 @@ const Home = () => {
         </div>
 
         {/* Right column — Sample call preview */}
-        <div className="relative grid min-h-[390px] place-items-center overflow-hidden rounded-3xl max-md:min-h-[350px]" aria-label="Illustrative call activity card">
+        <div className="relative grid min-h-[390px] place-items-center bg-cream/50 pt-10 p-4 overflow-hidden rounded-3xl max-md:min-h-[350px]" aria-label="Illustrative call activity card">
           {/* Orbits */}
           <div className="absolute h-80 w-80 rounded-full border border-orbit" />
           <div className="absolute h-[440px] w-[440px] rounded-full border border-orbit" />

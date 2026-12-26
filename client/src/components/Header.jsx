@@ -45,7 +45,7 @@ const Header = () => {
         </nav>
 
         {menuOpen && (
-            <div className="w-full h-full flex flex-col gap-4 text-lg fixed z-100 top-18 left-0 bg-white overflow-y-auto container py-4">
+            <div className="md:hidden w-full h-full flex flex-col gap-4 text-lg fixed z-100 top-18 left-0 bg-white overflow-y-auto container py-4">
                 <Link onClick={() => {setMenuOpen(false)}} to="/about" className='flex items-center justify-between gap-2 py-2'>
                     About
                     <ChevronRight size={16} />
