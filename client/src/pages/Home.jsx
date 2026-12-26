@@ -9,7 +9,6 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5555";
 
 /* ---------- Sample call data ---------- */
 const SAMPLE_CALLS = {
@@ -160,24 +159,11 @@ function CallAudioPlayer({ src, durationLabel }) {
 
 /* ---------- Main Home component ---------- */
 const Home = () => {
-const [apiStatus, setApiStatus] = useState("Checking API…");
   const [activeTrade, setActiveTrade] = useState("plumbing");
   const [showTranscript, setShowTranscript] = useState(false);
   const [showNextStep, setShowNextStep] = useState(false);
 
   const call = SAMPLE_CALLS[activeTrade];
-
-  useEffect(() => {
-    fetch(`${API_URL}/api/v1/health`)
-      .then((res) => {
-        if (!res.ok) throw new Error("API unavailable");
-        return res.json();
-      })
-      .then((data) =>
-        setApiStatus(data.status === "ok" ? "API connected" : "API response received")
-      )
-      .catch(() => setApiStatus("API not connected"));
-  }, []);
 
   return (
     <main className="">
@@ -379,15 +365,6 @@ const [apiStatus, setApiStatus] = useState("Checking API…");
           </p>
         </article>
       </section>
-
-      {/* ---------- Footer ---------- */}
-      <footer id="pricing" className="flex items-center justify-between border-t border-line px-12 py-8 max-md:flex-wrap max-md:gap-4 max-md:px-6 max-md:py-6">
-        <div>
-          <b>First Ring Support</b>
-          <p className="text-xs text-muted">AI-powered support, starting with the first ring.</p>
-        </div>
-        {/* <span className="text-xs text-soft">{apiStatus}</span> */}
-      </footer>
     </main>
   );
 }

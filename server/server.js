@@ -71,16 +71,10 @@ app.get('/', (req, res) => {
 });
 
 
-
-// Listen to a port
-// app.listen(PORT, () => {
-//   console.log(`Server is running and listening on port: ${PORT} !!!`);
-// });
-
 try {
   await connectDatabase();
   app.listen(PORT, () => {
-    console.log(`First Ring Support API listening on port ${PORT}`);
+    console.log(`Server is running and listening on http://localhost:${PORT}`);
   });
 } catch (error) {
   console.error("Server startup failed:", error.message);
