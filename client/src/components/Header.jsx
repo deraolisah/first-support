@@ -8,8 +8,8 @@ const Header = () => {
     <nav className="container flex h-20 items-center justify-between border-b border-line">
         <Link to="/" aria-label="First Ring Support home" className="flex items-center gap-2 font-semibold text-navy no-underline">
             <img src="/first-ring-logo.webp" alt="" className="h-10 w-10 rounded-lg" />
-            <span className="font-display text-base">
-            First Ring <b>Support</b>
+            <span className="font-display text-base font-bold tracking-tight">
+                First Ring Support
             </span>
         </Link>
 

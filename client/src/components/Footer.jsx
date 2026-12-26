@@ -25,8 +25,8 @@ const Footer = () => {
         <div>
             <Link to="/" aria-label="First Ring Support home" className="flex items-center gap-2 font-semibold text-white no-underline">
                 <img src="/first-ring-logo.webp" alt="" className="h-10 w-10 rounded-lg" />
-                <span className="font-display text-base">
-                    First Ring <b>Support</b>
+                <span className="font-display text-base font-bold tracking-tight">
+                    First Ring Support
                 </span>
             </Link>
             <p className="mt-4 text-xs text-muted">AI-powered support, starting with the first ring.</p>
